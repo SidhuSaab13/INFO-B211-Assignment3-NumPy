@@ -1,0 +1,33 @@
+User: Should I use a notebook or straight Python code?
+Assistant: Do both. Keep a small, clean analysis.py (easy to grade, reproducible) and a notebook for step-by-step checks and explanations.
+
+User: I only have a Kaggle CSV; I don’t see the Canvas TSV.
+Assistant: That’s fine. Use the CSV directly. The script can read CSV or TSV. Make sure the filename you pass to the script matches the actual file name.
+
+User: I ran the script and got FileNotFoundError.
+Assistant: The default looked for a slightly different name. Run it with --data "players_stats_by_season_full_details.csv" or change the default in the parser.
+
+User: Okay, it ran and wrote a bunch of top100_*.csv files.
+Assistant: Great. That means metrics were computed and the rankings were saved. You can also output a wide all_metrics_by_row.csv for sanity checks.
+
+User: Notebook or script first for the grader?
+Assistant: Script is the source of truth; the notebook uses the same logic to preview and explain.
+
+User: The accuracy leaders show 1.000 sometimes.
+Assistant: That’s from tiny samples. In the notebook, optionally clamp accuracies to [0,1] and filter by minimum attempts/games (e.g., FGA ≥ 100, 3PA ≥ 50, FTA ≥ 50, G ≥ 20) before writing Top-100 CSVs.
+
+User: Where do I place the filter cell?
+Assistant: Right after M = an.compute_metrics() and before writing outputs. Then restart & run all.
+
+User: Re-ran. Now my FG% leaders are ~0.75–0.83 and 3P% ~0.58–0.65.
+Assistant: Perfect. That’s realistic with the filters. PPG leaders ~38–42 also make sense given this mixed-leagues dataset.
+
+User: What exactly do my two files do?
+Assistant:
+
+analysis.py: loads the data, computes metrics, writes Top-100 CSVs (and optional wide CSV).
+
+Assignment3.ipynb: runs the same steps in small chunks, shows quick previews, lets you optionally clamp/filter, and lists the outputs.
+
+User: What should my notebook contain?
+Assistant: Eight short cells: imports → paths → load+compute → (optional) clamp/filter → write Top-100 → write wide CSV → preview top-5 → list files. Add brief markdown explaining purpose, formulas, and limits.
